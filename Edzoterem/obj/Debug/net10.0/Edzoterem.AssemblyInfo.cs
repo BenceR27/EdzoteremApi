@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Edzoterem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+69f8d9ba0e05928e9c16b47c07fe9aa7d6eae3ee")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+453b8c97c8d52a29a600a783c4330c1fade60334")]
 [assembly: System.Reflection.AssemblyProductAttribute("Edzoterem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Edzoterem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

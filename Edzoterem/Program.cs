@@ -1,4 +1,5 @@
-
+using Edzoterem.Models;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 namespace Edzoterem
@@ -10,6 +11,9 @@ namespace Edzoterem
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.AddDbContext<GymdbContext>(options =>
+                options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!)
+            );
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -27,7 +31,6 @@ namespace Edzoterem
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

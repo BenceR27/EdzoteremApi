@@ -1,0 +1,18 @@
+[
+  {
+    "ContainingType": "Edzoterem.Controllers.LessonsController",
+    "Method": "NewLesson",
+    "RelativePath": "lessons/newLesson",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "Edzoterem.Models.DTOs.NewLessonDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
