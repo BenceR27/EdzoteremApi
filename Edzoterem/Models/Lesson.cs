@@ -7,9 +7,8 @@ public partial class Lesson
 {
     public Guid Id { get; set; }
 
-    public string Name { get; set; } = null!;
-
-    public string Trainer { get; set; } = null!;
+    public string? Name { get; set; }
+    public string? Trainer { get; set; }
 
     public int DurationMinutes { get; set; }
 
