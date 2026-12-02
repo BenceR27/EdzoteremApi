@@ -62,5 +62,25 @@ namespace Edzoterem.Controllers
                 return StatusCode(400, new { message = ex.Message, result = (object?)null });
             }
         }
+
+        [HttpGet("byId")]
+        public async Task<IActionResult> LessonById([FromQuery] Guid id)
+        {
+            try
+            {
+                var lesson = await _context.Lessons.SingleOrDefaultAsync(l => l.Id == id);
+
+                if (lesson is not null)
+                {
+                    return StatusCode(200, new { message = "Sikeres lekérdezés", result = lesson });
+                }
+
+                return StatusCode(404, new { message = "Nincs találat", result = lesson });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, new { message = ex.Message, result = (object?)null });
+            }
+        }
     }
 }
