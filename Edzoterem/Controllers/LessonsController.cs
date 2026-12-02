@@ -2,6 +2,7 @@
 using Edzoterem.Models.DTOs;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Edzoterem.Controllers
 {
@@ -39,6 +40,26 @@ namespace Edzoterem.Controllers
             catch (Exception ex)
             {
                 return BadRequest(new { message = ex.Message, result = "Sikertelen hozzaadas!" });
+            }
+        }
+
+        [HttpGet("allLesson")]
+        public async Task<IActionResult> AllLesson()
+        {
+            try
+            {
+                var lessons = await EntityFrameworkQueryableExtensions.ToListAsync(_context.Lessons);
+
+                if (lessons is not null)
+                {
+                    return StatusCode(200, new { message = "Sikeres lekerdezes", result = lessons });
+                }
+
+                return StatusCode(400, new { message = "Hiba", result = lessons });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, new { message = ex.Message, result = (object?)null });
             }
         }
     }
