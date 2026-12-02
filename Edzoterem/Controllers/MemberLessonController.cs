@@ -77,5 +77,63 @@ namespace Edzoterem.Controllers
                 return StatusCode(400, new { message = ex.Message, result = (object?)null });
             }
         }
+        [HttpGet("allMembersAllLessons")]
+        public async Task<IActionResult> AllMembersAllLessons()
+        {
+            try
+            {
+                var membersWithLessons = await EntityFrameworkQueryableExtensions.ToListAsync(
+                    _context.Members
+                        .Include(m => m.Lessons)
+                        .Select(m => new
+                        {
+                            m.Id,m.Name,m.Email,m.City,m.BirthYear,m.RegTime,
+                            Lessons = m.Lessons.Select(l => new
+                            {
+                                l.Id,l.Name,l.Trainer,l.DurationMinutes,l.Level,l.RegTime
+                            })
+                        })
+                );
+
+                if (membersWithLessons is not null)
+                {
+                    return StatusCode(200, new { message = "Lekérdezve", result = membersWithLessons });
+                }
+
+                return StatusCode(400, new { message = "Hiba", result = membersWithLessons });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, new { message = ex.Message, result = (object?)null });
+            }
+        }
+        [HttpGet("memberAndLessons")]
+        public async Task<IActionResult> MemberAndLessons([FromQuery] Guid id)
+        {
+            try
+            {
+                var member = await _context.Members
+                    .Include(m => m.Lessons)
+                    .Where(m => m.Id == id)
+                    .Select(m => new
+                    {
+                        m.Id,m.Name,m.Email,m.City,m.BirthYear,m.RegTime,
+                        Lessons = m.Lessons.Select(l => new { l.Id, l.Name, l.Trainer, l.DurationMinutes, l.Level, l.RegTime })
+                    })
+                    .SingleOrDefaultAsync();
+
+                if (member is not null)
+                {
+                    return StatusCode(200, new { message = "Lekérdezve", result = member });
+                }
+
+                return StatusCode(404, new { message = "Nincs találat", result = member });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(400, new { message = ex.Message, result = (object?)null });
+            }
+        }
+
     }
 }
